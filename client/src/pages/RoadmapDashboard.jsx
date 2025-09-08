@@ -2,6 +2,7 @@ import React, { useEffect, useState, useContext } from "react";
 import { AuthContext } from "../components/AuthProvider";
 import api from '../api';
 import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 export default function RoadmapDashboard() {
   const { token, user } = useContext(AuthContext);
@@ -105,7 +106,7 @@ export default function RoadmapDashboard() {
         {/* Call to Action */}
         <div className="flex flex-col items-center gap-4 animate-fade-in-up">
           <span className="inline-block px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 text-white font-semibold text-lg shadow">
-            Ready to level up? <a href="/learning-path" className="underline text-purple-200 hover:text-blue-200">Generate a new roadmap</a>
+            Ready to level up? <Link to="/learning-path" className="underline text-purple-200 hover:text-blue-200">Generate a new roadmap</Link>
           </span>
           <button
             onClick={() => navigate('/interview-prep')}
